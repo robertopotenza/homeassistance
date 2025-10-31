@@ -1,0 +1,20 @@
+# AI Media Classifier Automation
+# Automatically skip country music using AI classification
+
+- alias: "AI Media Classifier"
+  description: "Use AI to classify and skip country music"
+  trigger:
+    - platform: state
+      entity_id: media_player.sonos_living  # Change to your media player entity
+  action:
+    - service: conversation.process
+      data:
+        agent_id: conversation.openai_conversation  # Or use home_llm
+        text: >-
+          Is "{{ state_attr('media_player.sonos_living', 'media_title') }}" country music?
+          Answer only "yes" or "no".
+      response_variable: classification
+    - condition: template
+      value_template: "{{ 'yes' in classification.response|lower }}"
+    - service: intent_script.SkipCountrySong
+  mode: queued

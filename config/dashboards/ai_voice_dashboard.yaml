@@ -1,0 +1,48 @@
+# AI Voice Dashboard
+# Mushroom + Bubble Card voice control interface
+
+# This is a Lovelace dashboard configuration
+# Add to your dashboards via Settings → Dashboards → Add Dashboard
+
+views:
+  - title: Voice Control
+    path: voice-control
+    icon: mdi:microphone
+    badges: []
+    cards:
+      - type: vertical-stack
+        cards:
+          # Voice Assistant Card
+          - type: custom:mushroom-title-card
+            title: AI Voice Assistant
+            subtitle: Powered by Local LLM
+          
+          # Quick Voice Commands
+          - type: custom:bubble-card
+            card_type: button
+            entity: sensor.last_voice_command
+            name: Last Command
+            icon: mdi:message-text
+          
+          # Voice Pipeline Status
+          - type: entities
+            title: Voice Pipeline
+            entities:
+              - entity: binary_sensor.voice_assistant_listening
+                name: Listening Status
+              - entity: sensor.conversation_agent
+                name: Active Agent
+          
+          # Media Control via Voice
+          - type: custom:mushroom-media-player-card
+            entity: media_player.sonos_living
+            use_media_info: true
+            show_volume_level: true
+            
+      # AI Chat Interface (Optional)
+      - type: markdown
+        content: |
+          ### Local AI Chat
+          Use the REST command `ollama_prompt` for local AI inference.
+          
+          Voice commands are processed through the Home-LLM integration.

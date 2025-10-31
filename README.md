@@ -4,7 +4,27 @@
 **Author**: Roberto Potenza (via **HomeAssistant-Guru**)  
 **Level**: 6 – Advanced / AI / Integration  
 **Date**: 2025-10-31  
-**Timezone**: America/Denver  
+**Timezone**: America/Denver
+
+---
+
+## 🚀 Quick Start
+
+**New to this repository?** Start here:
+
+1. **Read** [`setup-guide.md`](setup-guide.md) - Complete setup instructions
+2. **Browse** [`docs/Home_Assistant_Mastery_Roadmap.md`](docs/Home_Assistant_Mastery_Roadmap.md) - Learning path
+3. **Explore** [`config/`](config/) - Ready-to-use configuration files
+4. **Test** [`scripts/`](scripts/) - Helper tools for testing
+
+**Already have Home Assistant?**
+```bash
+# Copy configs to your HA instance
+cp -r config/* /path/to/your/homeassistant/config/
+
+# Update IP addresses and entity IDs
+# Then reload YAML from Developer Tools
+```
 
 ---
 
@@ -206,45 +226,60 @@ content: |
 
 ---
 
-## 📂 Full Repository Structure with All Referenced Files
+## 📂 Repository Structure (Organized for AI Agents)
+
+The repository is now **fully organized** for easy navigation, AI agent coding, and reading:
 
 ```
-ha-ai-mastery/
+homeassistance/
 │
 ├── config/                                      # HA configuration directory
-│   ├── configuration.yaml                       # ← Main AI + Intent config
-│   ├── automations/
-│   │   └── ai_media_classifier.yaml             # ← AI song genre skip automation
-│   ├── intent_scripts.yaml                      # ← Custom intent actions
-│   └── rest_command.yaml                        # ← Ollama chat via REST
+│   ├── automations/                            # Automation YAML files
+│   │   ├── ai_media_classifier.yaml           # AI song genre skip automation
+│   │   └── README.md                          # Automation documentation
+│   ├── dashboards/                             # Lovelace UI configs
+│   │   ├── ai_voice_dashboard.yaml            # Mushroom + Bubble voice control
+│   │   ├── sonos_ai_control.yaml              # Sonos + Spotcast + TTS panel
+│   │   └── README.md                          # Dashboard installation guide
+│   ├── configuration.yaml                      # Main AI + Intent config
+│   ├── intent_scripts.yaml                     # Custom intent actions
+│   ├── rest_command.yaml                       # REST API commands (Ollama)
+│   └── README.md                               # Config directory guide
+│
+├── docs/                                        # Documentation
+│   ├── ai-mastery-home-assistant.md            # Full AI guide (Level 6)
+│   ├── Home_Assistant_Mastery_Roadmap.md       # Complete 7-level roadmap
+│   └── Home_Assistant_Mastery_Resources.md     # Direct resource URLs
 │
 ├── node-red/                                    # Node-RED flows
 │   └── flows/
-│       └── gpt_anomaly_flow.json                # ← GPT-powered door anomaly detector
+│       ├── gpt_anomaly_flow.json               # GPT-powered door anomaly detector
+│       └── README.md                           # Flow installation guide
 │
-├── dashboards/                                  # Lovelace UI
-│   ├── ai_voice_dashboard.yaml                  # ← Mushroom + Bubble voice control
-│   └── sonos_ai_control.yaml                    # ← Sonos + Spotcast + TTS panel
+├── scripts/                                     # Helper scripts
+│   ├── ollama_manager.sh                       # Manage Ollama models
+│   ├── test_voice_pipeline.py                  # Test voice commands
+│   └── README.md                               # Scripts documentation
 │
-├── docs/                                        # Documentation (attached)
-│   ├── ai-mastery-home-assistant.md             # ← Full AI guide (Level 6)
-│   ├── Home_Assistant_Mastery_Roadmap.md        # ← Complete 7-level roadmap
-│   └── Home_Assistant_Mastery_Resources.md      # ← Direct resource URLs
+├── windows/                                     # Windows-specific files
+│   ├── StartOllama.ps1                         # Auto-start Ollama script
+│   └── README.md                               # Windows setup guide
 │
-├── scripts/                                     # Python / shell helpers
-│   ├── ollama_manager.sh                        # ← Pull, list, remove models
-│   └── test_voice_pipeline.py                   # ← Simulate conversation.process
+├── www/                                         # Custom web resources
+│   └── README.md                               # WWW directory guide
 │
-├── windows/                                     # Windows-specific
-│   └── StartOllama.ps1                          # ← Auto-start script
-│
-├── www/                                         # Custom card assets (optional)
-│   └── voice-command-popup.js                   # ← Custom popup for voice input
-│
-├── .gitignore
-├── README.md                                    # ← This file
-└── setup-guide.md                               # ← Step-by-step onboarding
+├── .gitignore                                   # Git ignore rules
+├── README.md                                    # This file (main documentation)
+└── setup-guide.md                               # Step-by-step setup instructions
 ```
+
+### 🎯 Key Features of This Structure
+
+✅ **AI-Friendly Organization** - Clear hierarchy for AI agents to navigate  
+✅ **README in Every Directory** - Self-documenting structure  
+✅ **Logical Grouping** - Config, docs, scripts, flows all separated  
+✅ **Easy to Extend** - Add new files in appropriate directories  
+✅ **Production-Ready** - Includes .gitignore and best practices
 
 ---
 

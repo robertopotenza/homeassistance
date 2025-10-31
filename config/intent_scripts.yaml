@@ -1,0 +1,10 @@
+# Intent Scripts
+# Custom voice command actions
+
+SkipCountrySong:
+  speech:
+    text: "Skipping this country tune!"
+  action:
+    - service: media_player.media_next_track
+      target:
+        entity_id: media_player.sonos_living  # Change to your media player entity

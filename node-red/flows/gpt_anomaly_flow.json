@@ -1,0 +1,76 @@
+[
+  {
+    "id": "gpt_anomaly_flow",
+    "type": "tab",
+    "label": "GPT Anomaly Detector",
+    "disabled": false,
+    "info": "AI-powered door anomaly detection using GPT"
+  },
+  {
+    "id": "door_trigger",
+    "type": "server-state-changed",
+    "z": "gpt_anomaly_flow",
+    "name": "Front Door Sensor",
+    "server": "",
+    "version": 4,
+    "entityidfilter": "binary_sensor.front_door",
+    "entityidfiltertype": "exact",
+    "outputinitially": false,
+    "state_type": "str",
+    "haltifstate": "on",
+    "halt_if_type": "str",
+    "halt_if_compare": "is",
+    "outputs": 1,
+    "output_only_on_state_change": true,
+    "x": 150,
+    "y": 100,
+    "wires": [["build_prompt"]]
+  },
+  {
+    "id": "build_prompt",
+    "type": "function",
+    "z": "gpt_anomaly_flow",
+    "name": "Build GPT Prompt",
+    "func": "const timestamp = new Date().toLocaleTimeString();\nconst recentEvents = msg.data ? JSON.stringify(msg.data) : 'No recent data';\n\nmsg.payload = `Analyze this potential security anomaly:\n- Door: Front Door\n- Event: Opened\n- Time: ${timestamp}\n- Recent events: ${recentEvents}\n\nRespond with alert level: low, medium, or high.\nProvide brief reasoning.`;\n\nreturn msg;",
+    "outputs": 1,
+    "x": 350,
+    "y": 100,
+    "wires": [["gpt_call"]]
+  },
+  {
+    "id": "gpt_call",
+    "type": "comment",
+    "z": "gpt_anomaly_flow",
+    "name": "OpenAI Chat Node (Install via Palette)",
+    "info": "Install node-red-contrib-openai\nConfigure with your API key",
+    "x": 550,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "parse_alert",
+    "type": "function",
+    "z": "gpt_anomaly_flow",
+    "name": "Parse Alert Level",
+    "func": "const response = msg.payload.toLowerCase();\nconst level = response.includes('high') ? 'high' : \n              response.includes('medium') ? 'medium' : 'low';\n\nif (level === 'high') {\n  msg.payload = {\n    service: 'notify.mobile_app_roberto',\n    data: {\n      message: 'HIGH ALERT – Check front door!',\n      title: 'Security Alert',\n      data: {\n        priority: 'high'\n      }\n    }\n  };\n  return msg;\n}\n\nreturn null;",
+    "outputs": 1,
+    "x": 750,
+    "y": 100,
+    "wires": [["notify"]]
+  },
+  {
+    "id": "notify",
+    "type": "api-call-service",
+    "z": "gpt_anomaly_flow",
+    "name": "Send Notification",
+    "server": "",
+    "version": 5,
+    "service_domain": "",
+    "service": "",
+    "data": "payload",
+    "dataType": "msg",
+    "x": 950,
+    "y": 100,
+    "wires": [[]]
+  }
+]
