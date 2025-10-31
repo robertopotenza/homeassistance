@@ -17,6 +17,8 @@
 3. **Explore** [`config/`](config/) - Ready-to-use configuration files
 4. **Test** [`scripts/`](scripts/) - Helper tools for testing
 
+**Visual Guide**: See [`REPOSITORY_MAP.md`](REPOSITORY_MAP.md) for a complete navigation guide.
+
 **Already have Home Assistant?**
 ```bash
 # Copy configs to your HA instance
@@ -373,6 +375,7 @@ Star this repo, fork it, and tag `@robertopotenza` when your **local Jarvis** re
 ## 📖 Additional Documentation
 
 - **[Setup Guide](setup-guide.md)** - Complete installation instructions
+- **[Repository Map](REPOSITORY_MAP.md)** - Visual structure and navigation guide
 - **[AI Agent Guide](AI_AGENT_GUIDE.md)** - For AI agents navigating this repository
 - **[Contributing](CONTRIBUTING.md)** - How to contribute to this project
 - **[License](LICENSE)** - MIT License details
