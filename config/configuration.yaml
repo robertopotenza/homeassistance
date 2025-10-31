@@ -1,0 +1,29 @@
+# Home Assistant Configuration
+# Main configuration file for AI + Intent integration
+
+# AI – Local LLM (Ollama)
+home_llm:
+  backend: ollama
+  url: http://192.168.4.23:11434  # Change to your Ollama host IP
+  model: llama3
+  temperature: 0.7
+  max_tokens: 512
+
+# Load additional configurations
+automation: !include_dir_merge_list automations/
+intent_script: !include intent_scripts.yaml
+rest_command: !include rest_command.yaml
+
+# Conversation AI
+conversation:
+
+# Text-to-Speech
+tts:
+  - platform: google_translate
+    service_name: google_say
+
+# Example integrations (customize as needed)
+# sonos:
+# spotcast:
+#   sp_dc: YOUR_SPOTIFY_DC
+#   sp_key: YOUR_SPOTIFY_KEY

@@ -1,0 +1,63 @@
+# Home Assistant
+*.db
+*.db-shm
+*.db-wal
+*.log
+.storage/
+.cloud/
+.google.token
+secrets.yaml
+known_devices.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Node-RED
+node_modules/
+.config.json
+.sessions.json
+
+# IDE / Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Secrets and tokens
+*_token
+*_secret
+*.key
+*.pem
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Backups
+*.backup
+backups/
