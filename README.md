@@ -368,7 +368,44 @@ Ask **HomeAssistant-Guru**:
 **Ready to deploy!**  
 Star this repo, fork it, and tag `@robertopotenza` when your **local Jarvis** responds in under 2 seconds.
 
-*All code is MIT-licensed. Use, modify, share.*
+---
+
+## 📖 Additional Documentation
+
+- **[Setup Guide](setup-guide.md)** - Complete installation instructions
+- **[AI Agent Guide](AI_AGENT_GUIDE.md)** - For AI agents navigating this repository
+- **[Contributing](CONTRIBUTING.md)** - How to contribute to this project
+- **[License](LICENSE)** - MIT License details
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please read our [Contributing Guidelines](CONTRIBUTING.md) before submitting pull requests.
+
+**Areas where contributions are especially welcome:**
+- Additional automation examples
+- Dashboard designs
+- Integration guides
+- Bug fixes and improvements
+- Documentation updates
+
+---
+
+## 📝 License
+
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+
+*All code is MIT-licensed. Use, modify, share freely.*
+
+---
+
+## 🙏 Acknowledgments
+
+- Home Assistant community for amazing integrations
+- HACS developers for custom components
+- Ollama team for local LLM capabilities
+- All contributors to this project
 
 ---
 
